@@ -1,0 +1,80 @@
+{
+  "_설명": "enabled=true인 항목만 마스킹합니다. mode: box(검은 박스로 완전 삭제) | partial(일부만 * 처리, keep_head/keep_tail 글자 유지). patterns는 정규식, labels는 표의 항목명(오른쪽 칸 값 전체를 마스킹), group은 정규식에서 마스킹할 그룹 번호입니다.",
+  "items": [
+    {
+      "id": "name",
+      "name": "성명",
+      "enabled": true,
+      "labels": ["성명", "이름", "성함", "지원자명"],
+      "mask": {"mode": "box"}
+    },
+    {
+      "id": "rrn",
+      "name": "주민번호",
+      "enabled": true,
+      "patterns": ["(?<!\\d)\\d{6}[-\\s]?[1-8]\\d{6}(?!\\d)"],
+      "mask": {"mode": "box"}
+    },
+    {
+      "id": "mobile",
+      "name": "휴대전화",
+      "enabled": true,
+      "patterns": ["(?<!\\d)01[016789][-.\\s]?\\d{3,4}[-.\\s]?\\d{4}(?!\\d)"],
+      "mask": {"mode": "partial", "keep_head": 3, "keep_tail": 4}
+    },
+    {
+      "id": "landline",
+      "name": "일반전화",
+      "enabled": false,
+      "patterns": ["(?<!\\d)0(?:2|[3-6][1-5])[-.\\s]?\\d{3,4}[-.\\s]?\\d{4}(?!\\d)"],
+      "mask": {"mode": "partial", "keep_head": 3, "keep_tail": 4}
+    },
+    {
+      "id": "email",
+      "name": "이메일",
+      "enabled": true,
+      "patterns": ["[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+"],
+      "mask": {"mode": "box"}
+    },
+    {
+      "id": "address",
+      "name": "주소",
+      "enabled": true,
+      "labels": ["주소", "자택주소", "현주소"],
+      "mask": {"mode": "box"}
+    },
+    {
+      "id": "passport",
+      "name": "여권번호",
+      "enabled": true,
+      "patterns": ["(?<![A-Za-z0-9])[A-Z][0-9]{3}[A-Z0-9][0-9]{4}(?![A-Za-z0-9])"],
+      "mask": {"mode": "partial", "keep_head": 1, "keep_tail": 0}
+    },
+    {
+      "id": "driver",
+      "name": "운전면허",
+      "enabled": true,
+      "patterns": ["(?<![\\d-])\\d{2}-\\d{2}-\\d{6}-\\d{2}(?![\\d-])"],
+      "mask": {"mode": "box"}
+    },
+    {
+      "id": "account",
+      "name": "급여계좌",
+      "enabled": true,
+      "labels": ["급여계좌", "계좌번호", "계좌"],
+      "patterns": ["(?:국민|신한|우리|하나|농협|기업|SC제일|씨티|카카오뱅크|토스뱅크|케이뱅크|수협|대구|부산|경남|광주|전북|제주|새마을금고|신협|우체국)(?:은행)?\\s*(\\d[\\d-]{8,}\\d)"],
+      "group": 1,
+      "mask": {"mode": "box"}
+    },
+    {
+      "id": "card",
+      "name": "법인카드",
+      "enabled": true,
+      "patterns": ["(?<![\\d-])(?:\\d{4}[-\\s]?){3}\\d{4}(?![\\d-])"],
+      "validate": "luhn",
+      "mask": {"mode": "partial", "keep_head": 4, "keep_tail": 4}
+    }
+  ],
+  "custom_values": [],
+  "custom_mask": {"mode": "box"}
+}
